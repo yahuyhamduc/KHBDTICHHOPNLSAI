@@ -1110,7 +1110,7 @@ export default function App() {
                   type="text"
                   value={newLesson.lessonTitle}
                   onChange={(e) => setNewLesson({...newLesson, lessonTitle: e.target.value})}
-                  placeholder="Ví dụ: VĂN BẢN 2: CHOÁNG NGỢP VÀ ĐAU ĐỚN..."
+                  placeholder="Ví dụ: ĐỊNH LÝ THALÈS"
                   className="w-full px-5 py-4 rounded-2xl border-2 border-gray-50 focus:border-blue-400 focus:bg-white outline-none transition-all bg-gray-50/50 font-bold text-gray-700"
                 />
                 <p className="text-[10px] text-slate-400 mt-2 ml-1">
@@ -1128,7 +1128,7 @@ export default function App() {
                   type="text"
                   value={newLesson.author}
                   onChange={(e) => setNewLesson({...newLesson, author: e.target.value})}
-                  placeholder="Ví dụ: Lâm Lê"
+                  placeholder="Ví dụ: Gia Huy"
                   className="w-full px-5 py-4 rounded-2xl border-2 border-gray-50 focus:border-blue-400 focus:bg-white outline-none transition-all bg-gray-50/50 font-bold text-gray-700"
                 />
               </div>

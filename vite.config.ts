@@ -15,7 +15,11 @@ export default defineConfig(({mode}) => {
         '@': path.resolve(__dirname, '.'),
         'node-fetch': path.resolve(__dirname, 'src/empty.js'),
         'formdata-polyfill': path.resolve(__dirname, 'src/empty.js'),
+        'formdata-polyfill/esm.min.js': path.resolve(__dirname, 'src/empty.js'),
       },
+    },
+    optimizeDeps: {
+      exclude: ['formdata-polyfill', 'node-fetch', '@google/genai'],
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

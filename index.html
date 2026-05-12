@@ -7,6 +7,35 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Shim global objects and prevent fetch overwrite
+      (function() {
+        const handler = {
+          set(target, prop, value) {
+            if (prop === 'fetch') {
+              console.warn('Ignored attempt to overwrite fetch');
+              return true;
+            }
+            try {
+              target[prop] = value;
+            } catch (e) {
+              console.warn('Failed to set ' + prop + ' on window:', e);
+            }
+            return true;
+          },
+          get(target, prop) {
+            const val = target[prop];
+            if (prop === 'global' || prop === 'globalThis' || prop === 'self') {
+              return window.global;
+            }
+            return typeof val === 'function' ? val.bind(target) : val;
+          }
+        };
+        window.global = new Proxy(window, handler);
+        // We don't overwrite native globalThis/self as it's risky, 
+        // but defining 'global' is usually enough for most node-oriented libs.
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
