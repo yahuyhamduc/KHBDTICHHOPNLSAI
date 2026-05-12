@@ -739,7 +739,7 @@ export default function App() {
     });
 
     const blob = await Packer.toBlob(doc);
-    saveAs(blob, `GiaoAn_TichHop_${newLesson.subject}_${newLesson.grade}.docx`);
+    saveAs(blob, `NLS.AI_${newLesson.subject}_${newLesson.grade}.docx`);
   };
 
   if (!isLoggedIn) {

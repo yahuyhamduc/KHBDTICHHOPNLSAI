@@ -19,7 +19,7 @@ export default defineConfig(({mode}) => {
       },
     },
     optimizeDeps: {
-      exclude: ['formdata-polyfill', 'node-fetch', '@google/genai'],
+      exclude: ['formdata-polyfill', 'node-fetch'],
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
